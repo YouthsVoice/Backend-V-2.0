@@ -13,14 +13,21 @@ google-auth==2.56.3
 google-auth-httplib2==0.4.1
 google-auth-oauthlib==1.4.0
 googleapis-common-protos==1.75.1
+<<<<<<< HEAD
 gunicorn==26.2.0
+=======
+>>>>>>> origin/main
 httplib2==0.32.0
 idna==3.18
 oauthlib==3.3.1
 pillow==12.3.0
 proto-plus==1.28.3
 protobuf==7.35.1
+<<<<<<< HEAD
 psycopg2-binary==2.9.13
+=======
+psycopg2-binary==2.9.12
+>>>>>>> origin/main
 pyasn1==0.6.4
 pyasn1_modules==0.4.2
 pycparser==3.0

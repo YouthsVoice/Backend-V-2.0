@@ -46,7 +46,11 @@ class TopEventAPIView(APIView):
                 {
                     "detail": "No ongoing volunteer event found."
                 },
+<<<<<<< HEAD
                 status=status.HTTP_200_OK,
+=======
+                status=status.HTTP_404_NOT_FOUND,
+>>>>>>> origin/main
             )
 
         serializer = TopEventSerializer(event)
@@ -69,7 +73,11 @@ class GridAPIView(APIView):
                 {
                     "detail": "No ongoing volunteer event found."
                 },
+<<<<<<< HEAD
                 status=status.HTTP_200_OK,
+=======
+                status=status.HTTP_404_NOT_FOUND,
+>>>>>>> origin/main
             )
 
         serializer = TopEventSerializer( events, many=True )
@@ -90,6 +98,17 @@ class VoluntterPageEventCardView(APIView):
             volunteer_registration=True,
         ).order_by("-created_at")
 
+<<<<<<< HEAD
+=======
+        if not event:
+            return Response(
+                {
+                    "detail": "No ongoing volunteer event found."
+                },
+                status=status.HTTP_404_NOT_FOUND,
+            )
+
+>>>>>>> origin/main
         serializer = VoluntterPageEventCardSerializer(event , many=True)
 
         return Response(
@@ -111,7 +130,11 @@ class DonationPageEventCardView(APIView):
                 {
                     "detail": "No ongoing volunteer event found."
                 },
+<<<<<<< HEAD
                 status=status.HTTP_200_OK,
+=======
+                status=status.HTTP_404_NOT_FOUND,
+>>>>>>> origin/main
             )
 
         serializer = VoluntterPageEventCardSerializer(event , many=True)

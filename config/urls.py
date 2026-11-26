@@ -9,10 +9,13 @@ urlpatterns = [
     path("api/events/", include("apps.events.urls")),
     path("api/volunteers/", include("apps.volunteers.urls")),
     path("api/donations/", include("apps.donations.urls")),
+<<<<<<< HEAD
     path(
         "api/programs/",
         include("apps.programs.urls")
     ),
+=======
+>>>>>>> origin/main
 ]
 
 if settings.DEBUG:
