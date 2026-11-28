@@ -231,14 +231,8 @@ class DonationPaymentCallbackView(APIView):
             form_data.get("full_name"),
             form_data.get("email"),
             form_data.get("phone"),
-<<<<<<< HEAD
             str(event.registration_fee),
             "bKash",
-=======
-            "bKash",
-            str(event.registration_fee),
-            "Paid",
->>>>>>> origin/main
             payment_result.get("paymentID"),
             form_data.get("anonymous"),
             datetime.now().strftime("%Y-%m-%d %H:%M:%S"),

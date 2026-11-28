@@ -12,7 +12,6 @@ https://docs.djangoproject.com/en/6.0/ref/settings/
 
 from pathlib import Path
 from decouple import config
-<<<<<<< HEAD
 import os
 
 ALLOWED_HOSTS = [
@@ -21,8 +20,6 @@ ALLOWED_HOSTS = [
     "server-rippling-lantern-482.fly.dev",
     f"{os.environ.get('FLY_APP_NAME', '')}.fly.dev",
 ]
-=======
->>>>>>> origin/main
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -37,10 +34,6 @@ SECRET_KEY =config('SECRET_KEY')
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = config('DEBUG', default=False, cast=bool)
 
-<<<<<<< HEAD
-=======
-ALLOWED_HOSTS = []
->>>>>>> origin/main
 
 
 # Application definition
@@ -52,35 +45,22 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-<<<<<<< HEAD
     "rest_framework",
-=======
-     "rest_framework",
->>>>>>> origin/main
     "corsheaders",
 
     # Local Apps
     "apps.events",
     "apps.volunteers",
     "apps.stories",
-<<<<<<< HEAD
     "apps.programs",
-=======
->>>>>>> origin/main
     "apps.donations",
 
 ]
 
 MIDDLEWARE = [
     "corsheaders.middleware.CorsMiddleware",
-<<<<<<< HEAD
     "django.middleware.common.CommonMiddleware",
     'django.contrib.sessions.middleware.SessionMiddleware',
-=======
-    'django.middleware.security.SecurityMiddleware',
-    'django.contrib.sessions.middleware.SessionMiddleware',
-    'django.middleware.common.CommonMiddleware',
->>>>>>> origin/main
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
@@ -109,7 +89,6 @@ WSGI_APPLICATION = 'config.wsgi.application'
 
 # Database
 # https://docs.djangoproject.com/en/6.0/ref/settings/#databases
-<<<<<<< HEAD
 if os.environ.get("FLY_APP_NAME"):
     db_name = "/data/db.sqlite3"
 else:
@@ -122,17 +101,6 @@ DATABASES = {
     }
 }
 
-=======
-
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
-    }
-}
-
-
->>>>>>> origin/main
 # Password validation
 # https://docs.djangoproject.com/en/6.0/ref/settings/#auth-password-validators
 
@@ -178,7 +146,6 @@ REST_FRAMEWORK = {
 }
 
 
-<<<<<<< HEAD
 STATIC_URL = "static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
 
@@ -193,6 +160,4 @@ CORS_ALLOWED_ORIGINS = [
     "http://localhost:3000",
 ]
 
-=======
->>>>>>> origin/main
 CORS_ALLOW_ALL_ORIGINS = True
