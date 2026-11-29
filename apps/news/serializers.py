@@ -18,5 +18,6 @@ class NewsSerializer(serializers.ModelSerializer):
             "source_name",
             "article_url",
             "featured",
+            "status",
             "published_at",
         ]
