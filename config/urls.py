@@ -13,6 +13,7 @@ urlpatterns = [
         "api/programs/",
         include("apps.programs.urls")
     ),
+    path("api/news/", include("apps.news.urls")),
 ]
 
 if settings.DEBUG:

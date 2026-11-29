@@ -50,6 +50,7 @@ INSTALLED_APPS = [
 
     # Local Apps
     "apps.events",
+    "apps.news",
     "apps.volunteers",
     "apps.stories",
     "apps.programs",
