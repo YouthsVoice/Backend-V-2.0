@@ -11,7 +11,10 @@ from .views import (
 urlpatterns = [
     path(
         "",
-        NewsListAPIView.as_view(),
+        NewsListAPIView.as_view({
+            "get": "list",
+            "post": "create",
+        }),
         name="news-list",
     ),
 
@@ -23,7 +26,12 @@ urlpatterns = [
 
     path(
         "<slug:slug>/",
-        NewsDetailAPIView.as_view(),
+        NewsDetailAPIView.as_view({
+                        "get": "retrieve",
+            "put": "update",
+            "patch": "partial_update",
+            "delete": "destroy",}
+        ),
         name="news-detail",
     ),
 ]

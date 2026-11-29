@@ -1,5 +1,6 @@
 
 from django.utils import timezone
+from rest_framework import viewsets
 from rest_framework.generics import ListAPIView, RetrieveAPIView
 from rest_framework.permissions import AllowAny
 
@@ -17,10 +18,9 @@ class PublishedNewsQuerysetMixin:
         )
 
 
-class NewsListAPIView(
-    PublishedNewsQuerysetMixin,
-    ListAPIView,
-):
+class NewsListAPIView(viewsets.ModelViewSet):
+    permission_classes = [AllowAny]
+    queryset = News.objects.all()
     serializer_class = NewsSerializer
 
 
@@ -36,9 +36,8 @@ class FeaturedNewsAPIView(
         )[:1]
 
 
-class NewsDetailAPIView(
-    PublishedNewsQuerysetMixin,
-    RetrieveAPIView,
-):
+class NewsDetailAPIView(viewsets.ModelViewSet):
+    permission_classes = [AllowAny]
+    queryset = News.objects.all()
     serializer_class = NewsSerializer
     lookup_field = "slug"
