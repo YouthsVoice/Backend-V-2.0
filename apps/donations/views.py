@@ -208,7 +208,7 @@ class DonationPaymentCallbackView(APIView):
         # CHECK PAYMENT RESULT
         # ----------------------------------------
 
-        if payment_result.get("statusCode") != "0000":
+        if not payment_result:
 
             return Response(
                 {
@@ -238,7 +238,7 @@ class DonationPaymentCallbackView(APIView):
             form_data.get("phone"),
             payment_result.get("amount"),
             "bKash",
-            payment_result.get("paymentID"),
+            payment_result.get("trxId"),
             form_data.get("anonymous"),
             datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
         ]

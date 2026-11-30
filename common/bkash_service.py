@@ -77,7 +77,7 @@ def bkash_execute_payment(token, payment_id):
     url = config("bkash_execute_url")
 
     payload = {
-        "paymentID": payment_id,
+        "paymentId": payment_id,
     }
 
     headers = {
@@ -86,14 +86,14 @@ def bkash_execute_payment(token, payment_id):
         "x-app-key": config("bkash_api_key"),
     }
 
+
     response = requests.post(
         url=url,
         json=payload,
         headers=headers,
-        timeout=30,
+        timeout=60,
     )
+    print("Response from bKash execute payment:", response.json())
 
-    if response.status_code == 200:
+    if response:
         return response.json()
-
-    return None

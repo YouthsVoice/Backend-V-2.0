@@ -114,7 +114,7 @@ class VolunteerRegistrationView(APIView):
                 status=status.HTTP_502_BAD_GATEWAY
             )
 
-        payment_id = payment.get("paymentID")
+        payment_id = payment.get("paymentId")
         bkash_url = payment.get("bkashURL")
 
         if not payment_id or not bkash_url:
@@ -221,7 +221,7 @@ class VolunteerPaymentCallbackView(APIView):
         # CHECK PAYMENT RESULT
         # ----------------------------------------
 
-        if payment_result.get("statusCode") != "0000":
+        if not payment_result:
 
             return Response(
                 {
@@ -259,7 +259,7 @@ class VolunteerPaymentCallbackView(APIView):
             "bKash",
             str(event.registration_fee),
             "Paid",
-            payment_result.get("paymentID"),
+            payment_result.get("trxId"),
             "Pending",
             datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
         ]
