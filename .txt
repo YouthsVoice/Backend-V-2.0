@@ -1,0 +1,3 @@
+bkash_grant_token_url=https://tokenized.pay.bka.sh/v1.2.0-beta/tokenized/checkout/token/grant
+bkash_create_url=https://tokenized.pay.bka.sh/v1.2.0-beta/tokenized/checkout/create
+bkash_execute_url=https://tokenized.pay.bka.sh/v1.2.0-beta/tokenized/checkout/execute

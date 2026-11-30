@@ -44,13 +44,14 @@ def bkash_create_payment(token, amount, callback_url):
         "mode": "0000",
         "payerReference": "YV Volunnter",
         "callbackURL": callback_url,
-        "amount": Decimal(amount),
+        "amount": str(amount),
         "currency": "BDT",
         "intent": "sale",
         "merchantInvoiceNumber": (
             "YV" + str(random.randint(1, 100000))
         ),
     }
+    #print("Payload for bKash create payment:", payload)
 
     headers = {
         "Content-type": "application/json",
@@ -58,6 +59,7 @@ def bkash_create_payment(token, amount, callback_url):
         "Authorization": token,
         "X-App-Key": config("bkash_api_key"),
     }
+    #print("Headers for bKash create payment:", headers)
 
     response = requests.post(
         url=url,
@@ -65,7 +67,7 @@ def bkash_create_payment(token, amount, callback_url):
         headers=headers,
     )
 
-    if response.status_code == 200:
+    if response:
         return response.json()
 
     return None

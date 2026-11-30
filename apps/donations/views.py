@@ -18,7 +18,9 @@ from common.google_services import (
             )
 from .models import PendingDonation
 from .serializers import DonationRegistrationSerializer
+import logging
 
+logger = logging.getLogger(__name__)
 
 import uuid
 
@@ -32,9 +34,11 @@ class DonationRegistrationView(APIView):
         
 
         # 1. Validate data
+
         serializer = DonationRegistrationSerializer(
             data=request.data
         )
+
 
         serializer.is_valid(raise_exception=True)
 
@@ -80,6 +84,7 @@ class DonationRegistrationView(APIView):
         callback_url = request.build_absolute_uri(
             "/api/donations/payment/callback/"
         )
+        print("hitting the create payment function")
 
         # 9. Create payment
         payment = bkash_create_payment(
@@ -97,7 +102,7 @@ class DonationRegistrationView(APIView):
                 status=status.HTTP_502_BAD_GATEWAY
             )
 
-        payment_id = payment.get("paymentID")
+        payment_id = payment.get("paymentId")
         bkash_url = payment.get("bkashURL")
 
         if not payment_id or not bkash_url:
