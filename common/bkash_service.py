@@ -44,7 +44,7 @@ def bkash_create_payment(token, amount, callback_url):
         "mode": "0000",
         "payerReference": "YV Volunnter",
         "callbackURL": callback_url,
-        "amount": str(amount),
+        "amount": Decimal(amount),
         "currency": "BDT",
         "intent": "sale",
         "merchantInvoiceNumber": (
