@@ -231,7 +231,7 @@ class DonationPaymentCallbackView(APIView):
             form_data.get("full_name"),
             form_data.get("email"),
             form_data.get("phone"),
-            str(event.registration_fee),
+            payment_result.get("amount"),
             "bKash",
             payment_result.get("paymentID"),
             form_data.get("anonymous"),
