@@ -8,3 +8,4 @@ class DonationRegistrationSerializer(serializers.Serializer):
     email = serializers.EmailField()
     phone = serializers.CharField(max_length=20)
     anonymous = serializers.BooleanField(default=False)
+    amount = serializers.DecimalField(max_digits=10, decimal_places=2)
