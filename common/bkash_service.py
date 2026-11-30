@@ -93,7 +93,6 @@ def bkash_execute_payment(token, payment_id):
         headers=headers,
         timeout=60,
     )
-    print("Response from bKash execute payment:", response.json())
 
     if response:
         return response.json()
