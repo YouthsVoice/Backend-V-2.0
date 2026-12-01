@@ -42,13 +42,13 @@ def bkash_create_payment(token, amount, callback_url):
 
     payload = {
         "mode": "0000",
-        "payerReference": "YV Volunnter",
+        "payerReference": "YV Volunteer",
         "callbackURL": callback_url,
         "amount": str(amount),
         "currency": "BDT",
         "intent": "sale",
         "merchantInvoiceNumber": (
-            "YV" + str(random.randint(1, 100000))
+            "YVwebserver" + str(random.randint(1, 100000))
         ),
     }
     #print("Payload for bKash create payment:", payload)
